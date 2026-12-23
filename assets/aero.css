@@ -196,18 +196,30 @@ mark { background: #fef6c7; color: #202122; padding: 0 .08em; }
   border-left: 1px solid #a9c4d8;
 }
 .header-nav a:hover { color: #0645ad; }
+.header-nav .theme-toggle {
+  margin-left: 0;
+  padding: 0 0 0 12px;
+  color: #1a5d82;
+  font: 11.5px/1.4 "Segoe UI", Tahoma, Arial, sans-serif;
+  cursor: pointer;
+  vertical-align: baseline;
+  border: 0;
+  border-left: 1px solid #a9c4d8;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.header-nav .theme-toggle:hover {
+  color: #0645ad;
+  text-decoration: underline;
+  background: none;
+}
 
 .header-inner .header-search {
   position: absolute;
   right: 42px;
   top: 39px;
   width: 486px;
-}
-
-.theme-toggle {
-  position: absolute;
-  right: 0;
-  top: 11px;
 }
 
 .icon-button {
@@ -243,7 +255,7 @@ mark { background: #fef6c7; color: #202122; padding: 0 .08em; }
 .search-form {
   position: relative;
   display: block;
-  padding-right: 74px;
+  padding-right: 68px;
   margin: 0;
 }
 .search-form input[type="search"] {
@@ -254,7 +266,6 @@ mark { background: #fef6c7; color: #202122; padding: 0 .08em; }
   color: #1f2b36;
   font: 12.5px/18px "Segoe UI", Tahoma, Arial, sans-serif;
   border: 1px solid #7898b1;
-  border-right: 0;
   border-radius: 2px 0 0 2px;
   background: #fff;
   box-shadow: inset 1px 1px 2px rgba(20, 50, 75, .16);
@@ -279,6 +290,7 @@ mark { background: #fef6c7; color: #202122; padding: 0 .08em; }
   text-shadow: 0 1px 0 #123c57;
   cursor: pointer;
   border: 1px solid #236183;
+  border-left: 0;
   border-radius: 0 3px 3px 0;
   background: #357ca3;
   background: linear-gradient(to bottom, #69a9cb 0%, #32799f 52%, #226487 100%);
@@ -296,7 +308,7 @@ mark { background: #fef6c7; color: #202122; padding: 0 .08em; }
 .search-suggest {
   position: absolute;
   left: 0;
-  right: 74px;
+  right: 0;
   top: 27px;
   z-index: 180;
   display: none;
@@ -496,27 +508,42 @@ mark { background: #fef6c7; color: #202122; padding: 0 .08em; }
   font-size: 11.5px;
 }
 
+/* Статья — вкладчатая панель: вкладки закреплены на её верхней рамке. */
+.article {
+  position: relative;
+  margin: 27px 0 0;
+  padding: 18px 20px 20px;
+  background: #fff;
+  border: 1px solid #a7d7f9;
+  border-radius: 0 2px 2px 2px;
+}
 .article-header { margin: 0 0 14px; }
 .article-header h1 { margin: 0 0 3px; }
 
 .page-tabs {
-  margin: 0 0 14px;
-  padding: 0 0 0 2px;
-  border-bottom: 1px solid #a7d7f9;
+  position: absolute;
+  left: 14px;
+  top: -26px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
 }
 .page-tabs:after { content: ""; display: block; clear: both; }
 .tab {
   position: relative;
-  top: 1px;
+  top: 0;
   float: left;
+  height: 25px;
+  line-height: 24px;
   margin: 0 3px 0 0;
-  padding: 4px 14px;
+  padding: 0 14px;
   color: #0645ad;
-  font: 11.5px/1.45 "Segoe UI", Tahoma, Arial, sans-serif;
+  font: 11.5px/24px "Segoe UI", Tahoma, Arial, sans-serif;
   cursor: pointer;
-  border: 1px solid #a7d7f9;
-  border-bottom: 1px solid #a7d7f9;
-  border-radius: 2px 2px 0 0;
+  border: 1px solid #a7c7df;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
   background: #e4eff8;
   background: linear-gradient(to bottom, #f9fcfe 0%, #dceaf6 100%);
 }
@@ -526,10 +553,13 @@ mark { background: #fef6c7; color: #202122; padding: 0 .08em; }
   background: linear-gradient(to bottom, #ffffff 0%, #e8f3fb 100%);
 }
 .tab.active {
+  height: 27px;
+  line-height: 25px;
   color: #173f57;
   font-weight: 700;
   background: #fff;
-  border-bottom-color: #fff;
+  border-color: #a7d7f9;
+  border-bottom: 1px solid #fff;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1095,32 +1125,52 @@ body.sources-mode .toc-box a[href="#text"] { display: none; }
   max-width: 700px;
   margin: 10px 0 14px;
 }
+/* Результаты поиска — такая же вкладчатая панель, как статья. */
+.search-panel {
+  position: relative;
+  margin: 30px 0 0;
+  padding: 12px 14px 8px;
+  background: #fff;
+  border: 1px solid #a7d7f9;
+  border-radius: 0 2px 2px 2px;
+}
 .search-toolbar {
-  margin: 10px 0 6px;
-  padding-bottom: 0;
+  margin: 0;
+  padding: 0 0 4px;
+  min-height: 25px;
   border-bottom: 1px solid #a7d7f9;
 }
 .search-toolbar:after { content: ""; display: block; clear: both; }
-.search-tabs { float: left; }
+.search-tabs {
+  position: absolute;
+  left: 12px;
+  top: -26px;
+  white-space: nowrap;
+}
 .search-tabs button {
   position: relative;
-  top: 1px;
+  top: 0;
+  float: left;
+  height: 25px;
   margin: 0 2px 0 0;
-  padding: 4px 9px;
+  padding: 0 9px;
   color: #0645ad;
-  font: 11.5px/1.4 "Segoe UI", Tahoma, Arial, sans-serif;
+  font: 11.5px/24px "Segoe UI", Tahoma, Arial, sans-serif;
   cursor: pointer;
-  border: 1px solid #a7d7f9;
-  border-bottom: 1px solid #a7d7f9;
-  border-radius: 2px 2px 0 0;
+  border: 1px solid #a7c7df;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
   background: linear-gradient(to bottom, #f9fcfe 0%, #dceaf6 100%);
 }
 .search-tabs button:hover { color: #0b4d84; background: linear-gradient(to bottom, #ffffff 0%, #e8f3fb 100%); }
 .search-tabs button.active {
+  height: 27px;
+  line-height: 25px;
   color: #173f57;
   font-weight: 700;
   background: #fff;
-  border-bottom-color: #fff;
+  border-color: #a7d7f9;
+  border-bottom: 1px solid #fff;
 }
 .sort-label {
   float: right;
@@ -1332,45 +1382,57 @@ body.sources-mode .toc-box a[href="#text"] { display: none; }
 .footer-links a { display: inline-block; margin: 0 14px 3px 0; }
 
 /* ------------------------------------------------------------------ */
-/* Тёмная тема (ручной переключатель; в IE11 системной тёмной нет)      */
+/* Тёмная тема: самостоятельная Aero-палитра, а не затемнённый свет    */
 /* ------------------------------------------------------------------ */
 
-html.theme-dark { background: #0f171d; }
+html.theme-dark { background: #0f151b; }
 html.theme-dark body {
-  color: #d7e3ec;
-  background: #131c23;
-  background: linear-gradient(to bottom, #17232c 0, #10181e 320px, #131c23 100%);
+  color: #e3ebf2;
+  background: #11181e;
+  background: linear-gradient(to bottom, #18222b 0, #11181e 320px, #151d25 100%);
 }
-html.theme-dark a { color: #8ab9ee; }
-html.theme-dark a:hover { color: #b7d6f7; }
-html.theme-dark a:visited { color: #b3a4e8; }
+html.theme-dark a { color: #7fb8f0; }
+html.theme-dark a:hover { color: #b7d8fa; }
+html.theme-dark a:visited { color: #c0b0f0; }
 html.theme-dark h1,
 html.theme-dark h2,
 html.theme-dark h3,
-html.theme-dark h4 { color: #a9d0eb; }
-html.theme-dark hr { border-top-color: #375266; border-bottom-color: #1c2a34; }
-html.theme-dark ::selection { background: #294a62; color: #eef6fb; }
-html.theme-dark mark { background: #4b3f10; color: #f0f4f7; }
+html.theme-dark h4 { color: #dcebf7; }
+html.theme-dark hr { border-top-color: #3a5365; border-bottom-color: #1c2832; }
+html.theme-dark ::selection { background: #2f5873; color: #f2f8fd; }
+html.theme-dark mark { background: #5a4a15; color: #f4f8fb; }
+html.theme-dark .muted,
+html.theme-dark .dir { color: #91a6b8; }
+html.theme-dark input:-ms-input-placeholder,
+html.theme-dark input::-ms-input-placeholder,
+html.theme-dark input::placeholder { color: #7f96a8; }
 
+/* Шапка: тёмное синее стекло */
 html.theme-dark .site-header {
-  border-top-color: #1f5f80;
-  border-bottom-color: #0a1d29;
-  background: linear-gradient(to bottom, #23465a 0%, #173446 45%, #0f2634 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 2px 5px rgba(0, 0, 0, .45);
+  border-top-color: #3b85ae;
+  border-bottom-color: #071823;
+  background: linear-gradient(to bottom, #2b5872 0%, #1a3e56 46%, #0e2a3c 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 3px 7px rgba(0, 0, 0, .5);
 }
-html.theme-dark .site-header:before { background: linear-gradient(to bottom, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0)); }
+html.theme-dark .site-header:before {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0));
+}
 html.theme-dark .site-logo,
-html.theme-dark .site-logo:visited { color: #eaf4fb; }
-html.theme-dark .logo-text { color: #eef7fd; text-shadow: 0 1px 1px rgba(0, 0, 0, .5); }
-html.theme-dark .site-logo:after { color: #a9c7dc; }
+html.theme-dark .site-logo:visited { color: #f0f7fd; }
+html.theme-dark .logo-text { color: #f2f8fd; text-shadow: 0 1px 2px rgba(0, 0, 0, .55); }
+html.theme-dark .site-logo:after { color: #aacbe0; }
 html.theme-dark .logo-mark {
-  border-color: #0b2637;
-  background: linear-gradient(to bottom, #5da3c8 0%, #2c7093 50%, #16465f 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .4), 0 1px 2px rgba(0, 0, 0, .5);
+  color: #fff;
+  border-color: #08202f;
+  background: linear-gradient(to bottom, #6db3d4 0%, #327b9f 48%, #18506d 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .48), 0 1px 3px rgba(0, 0, 0, .55);
 }
-html.theme-dark .header-nav a { color: #d3e6f4; }
-html.theme-dark .header-nav a + a { border-left-color: #4e7086; }
-html.theme-dark .header-nav a:hover { color: #fff; }
+html.theme-dark .header-nav a,
+html.theme-dark .header-nav .theme-toggle { color: #d8e9f6; }
+html.theme-dark .header-nav a + a,
+html.theme-dark .header-nav .theme-toggle { border-left-color: #4f7389; }
+html.theme-dark .header-nav a:hover,
+html.theme-dark .header-nav .theme-toggle:hover { color: #fff; }
 html.theme-dark .icon-button {
   color: #d6e8f5;
   border-color: #466b83;
@@ -1382,67 +1444,85 @@ html.theme-dark .txt,
 html.theme-dark select,
 html.theme-dark textarea,
 html.theme-dark .filter-row input[type="search"] {
-  color: #e5eef5;
-  border-color: #45647a;
-  background: #101a21;
-  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, .5);
+  color: #eaf2f8;
+  border-color: #48677d;
+  background: #0f171e;
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, .55);
+}
+html.theme-dark .search-form input[type="search"]:focus,
+html.theme-dark .txt:focus,
+html.theme-dark select:focus,
+html.theme-dark textarea:focus,
+html.theme-dark .filter-row input[type="search"]:focus {
+  border-color: #6ca7cd;
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, .55), 0 0 0 1px #3b6d8c;
 }
 html.theme-dark .search-submit {
-  border-color: #18455f;
-  background: linear-gradient(to bottom, #4386ad 0%, #236487 55%, #174b67 100%);
+  border-color: #17455f;
+  border-left: 0;
+  background: linear-gradient(to bottom, #559ec5 0%, #2d769d 52%, #1c5879 100%);
+  text-shadow: 0 1px 0 #0c2e43;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+html.theme-dark .search-submit:hover {
+  border-color: #4d8eb4;
+  background: linear-gradient(to bottom, #6cb3d7 0%, #3a86ae 52%, #27688c 100%);
 }
 html.theme-dark .search-suggest {
-  background: #16222b;
-  border-color: #45647a;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, .55);
+  background: #18232c;
+  border-color: #48677d;
+  border-top: 0;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, .6);
 }
-html.theme-dark .suggest-item { color: #a9d0eb; border-bottom-color: #263946; }
+html.theme-dark .suggest-item { color: #c6e0f4; border-bottom-color: #293b48; }
 html.theme-dark .suggest-item:hover,
-html.theme-dark .suggest-item.active { color: #fff; background: #223847; }
+html.theme-dark .suggest-item.active { color: #fff; background: #263e4f; text-decoration: none; }
 html.theme-dark .suggest-type,
 html.theme-dark .suggest-empty { color: #8fa6b8; }
 
+/* Боковая колонка */
 html.theme-dark .sidebar {
-  background: #19242d;
-  border-color: #365163;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 1px 2px rgba(0, 0, 0, .35);
+  background: #1a232b;
+  border-color: #3a5467;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 1px 3px rgba(0, 0, 0, .4);
 }
 html.theme-dark .nav-heading,
-html.theme-dark .toc-heading { color: #91a9bb; border-bottom-color: #354b5b; }
+html.theme-dark .toc-heading { color: #9ab0c1; border-bottom-color: #3a4f5e; }
 html.theme-dark .nav-list a,
-html.theme-dark .toc-list a { color: #8ab9ee; }
+html.theme-dark .toc-list a { color: #82b9ee; }
 html.theme-dark .nav-list a:hover,
-html.theme-dark .toc-list a:hover { color: #d8ebfa; background: #223642; border-color: #36546a; }
+html.theme-dark .toc-list a:hover {
+  color: #d9ecfb;
+  background: #243845;
+  border-color: #3c5a70;
+}
 html.theme-dark .nav-list a.active {
-  color: #eaf4fb;
-  background: linear-gradient(to bottom, #2d485a 0%, #203646 100%);
-  border-color: #426279;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
+  color: #f1f8fd;
+  background: linear-gradient(to bottom, #33556a 0%, #233f52 100%);
+  border-color: #4a718a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14);
 }
 html.theme-dark .nav-random,
-html.theme-dark .toc-box { border-top-color: #354b5b; }
+html.theme-dark .toc-box { border-top-color: #3a4f5e; }
 
+/* Основная панель и статья */
 html.theme-dark .content {
-  background: #172129;
-  border-color: #36576d;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, .4);
+  background: #202830;
+  border-color: #3b6480;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, .45);
 }
 html.theme-dark .breadcrumb,
 html.theme-dark .page-subtitle,
-html.theme-dark .article-subtitle,
-html.theme-dark .muted,
-html.theme-dark .dir { color: #91a6b7; }
+html.theme-dark .article-subtitle { color: #91a6b8; }
 html.theme-dark .page-header,
 html.theme-dark .article-section h2,
 html.theme-dark .contents-group h2,
 html.theme-dark .letter-heading,
 html.theme-dark .category-section h2,
-html.theme-dark .section-heading,
-html.theme-dark .prev-next { border-bottom-color: #36576d; }
-html.theme-dark .prev-next { border-top-color: #36576d; }
+html.theme-dark .section-heading { border-bottom-color: #3b6480; }
 html.theme-dark .page-header h1,
 html.theme-dark .article-header h1 { color: #eef6fc; text-shadow: none; }
-html.theme-dark .article-section h3 { color: #b7d4e8; }
+html.theme-dark .article-section h3 { color: #bad6ea; }
 html.theme-dark .prose,
 html.theme-dark .book-list,
 html.theme-dark .contents-list a,
@@ -1453,119 +1533,187 @@ html.theme-dark .bib-entry,
 html.theme-dark .quote-entry blockquote,
 html.theme-dark .result-title,
 html.theme-dark .result-snippet,
-html.theme-dark .definition { color: #d7e3ec; }
-html.theme-dark .quote-block blockquote { color: #d7e3ec; }
-html.theme-dark .quote-block,
-html.theme-dark .theorem-box,
-html.theme-dark .wikitable,
-html.theme-dark .infobox,
-html.theme-dark .home-side .home-box,
-html.theme-dark .home-head {
-  background: #1b2832;
-  border-color: #3a586c;
-  box-shadow: none;
+html.theme-dark .definition { color: #e3ebf2; }
+html.theme-dark .quote-block blockquote { color: #e3ebf2; }
+
+html.theme-dark .article {
+  background: #27313b;
+  border-color: #3c6a86;
 }
-html.theme-dark .home-head { background: linear-gradient(to bottom, #1e2e3a 0%, #18252e 100%); border-color: #38586e; }
+html.theme-dark .quote-block,
+html.theme-dark .theorem-box {
+  background: #202a33;
+  border-color: #3b5d74;
+}
+html.theme-dark .quote-block { border-left-color: #4c94c2; }
+html.theme-dark .theorem-box { border-left-color: #4c94c2; }
+html.theme-dark .infobox {
+  background: #1e2831;
+  border-color: #48657b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+}
+html.theme-dark .infobox-title {
+  color: #e0effa;
+  border-bottom-color: #48657b;
+  background: linear-gradient(to bottom, #2e5066 0%, #1f3b4e 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+html.theme-dark .infobox-table th,
+html.theme-dark .infobox-table td { border-top-color: #314452; }
+html.theme-dark .infobox-table th { color: #a7bccd; }
+html.theme-dark .infobox-source { border-top-color: #48657b; background: #1b252e; }
+
+/* Вкладки прикреплены к панелям */
+html.theme-dark .tab,
+html.theme-dark .search-tabs button {
+  color: #b9d8f1;
+  border-color: #3f637b;
+  background: linear-gradient(to bottom, #31546a 0%, #223d50 100%);
+}
+html.theme-dark .tab:hover,
+html.theme-dark .search-tabs button:hover {
+  color: #fff;
+  background: linear-gradient(to bottom, #3c637c 0%, #29485d 100%);
+}
+html.theme-dark .tab.active,
+html.theme-dark .search-tabs button.active {
+  color: #f2f9fe;
+  background: #27313b;
+  border-color: #3c6a86;
+  border-bottom-color: #27313b;
+}
+html.theme-dark .search-panel {
+  background: #27313b;
+  border-color: #3c6a86;
+}
+html.theme-dark .search-toolbar { border-bottom-color: #3b5a70; }
+html.theme-dark .search-tabs button.active { border-bottom-color: #27313b; }
+html.theme-dark .search-status,
+html.theme-dark .result-meta,
+html.theme-dark .search-empty,
+html.theme-dark .sort-label { color: #9db2c3; }
+html.theme-dark .search-result { border-bottom-color: #384d5d; }
+html.theme-dark .search-panel .load-more { color: #d6e9f7; }
+
+html.theme-dark .wikitable {
+  background: #1c2630;
+}
+html.theme-dark .wikitable th {
+  color: #e0effa;
+  background: linear-gradient(to bottom, #344e60 0%, #263d4d 100%);
+}
+html.theme-dark .wikitable th,
+html.theme-dark .wikitable td { border-color: #486073; }
+html.theme-dark .wikitable tbody tr:nth-child(even) td { background: #212c36; }
+
+html.theme-dark .contents-list li,
+html.theme-dark .glossary-entry,
+html.theme-dark .bib-entry,
+html.theme-dark .quote-entry,
+html.theme-dark .occurrence-list li { border-bottom-color: #384d5d; }
+html.theme-dark .contents-num,
+html.theme-dark .bib-number,
+html.theme-dark .eqno,
+html.theme-dark .definition-source,
+html.theme-dark .filter-row label { color: #91a7b9; }
+html.theme-dark .contents-meta,
+html.theme-dark .article-note,
+html.theme-dark .occurrence-note,
+html.theme-dark .bib-backlinks,
+html.theme-dark .quote-entry-head,
+html.theme-dark .toc-subhead,
+html.theme-dark .toc-num { color: #9db2c3; }
+html.theme-dark .prev-next { border-top-color: #3b6480; }
+html.theme-dark .prev-next .small { color: #91a7b9; }
+
+/* Кнопки, фильтры, бейджи */
+html.theme-dark .segmented { border-color: #48657b; }
+html.theme-dark .segmented button {
+  color: #d3e5f3;
+  border-right-color: #3d586c;
+  background: linear-gradient(to bottom, #2c495c 0%, #1f3849 100%);
+}
+html.theme-dark .segmented button:hover { background: linear-gradient(to bottom, #36586f 0%, #264458 100%); }
+html.theme-dark .segmented button.active {
+  color: #fff;
+  background: linear-gradient(to bottom, #559ec5 0%, #2d769d 55%, #1c5879 100%);
+  text-shadow: 0 1px 0 #0c2e43;
+}
+html.theme-dark .letter-nav a,
+html.theme-dark .category-cloud a,
+html.theme-dark .load-more {
+  color: #c6e1f6;
+  border-color: #436279;
+  background: linear-gradient(to bottom, #2c495c 0%, #1f3849 100%);
+}
+html.theme-dark .letter-nav a:hover,
+html.theme-dark .category-cloud a:hover,
+html.theme-dark .load-more:hover {
+  color: #fff;
+  border-color: #5f8eab;
+  background: linear-gradient(to bottom, #36586f 0%, #264458 100%);
+}
+html.theme-dark .badge { color: #d2e5f3; border-color: #4d687c; background: #263a48; }
+html.theme-dark .badge-quran { background: #1e3c54; border-color: #4476a5; }
+html.theme-dark .badge-hadith { background: #3d3421; border-color: #806d40; }
+html.theme-dark .meta-table th,
+html.theme-dark .meta-table td { border-color: #42596b; }
+html.theme-dark .meta-table th { color: #e0effa; background: #273b4b; }
+html.theme-dark .imprint { color: #a3b8c9; }
+html.theme-dark .basmala { color: #dceaf5; }
+html.theme-dark .cover-figure img { border-color: #52728a; box-shadow: 0 2px 7px rgba(0, 0, 0, .55); }
+
+/* Главная */
+html.theme-dark .home-head {
+  background: linear-gradient(to bottom, #263f50 0%, #1f303d 100%);
+  border-color: #3d6682;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+}
 html.theme-dark .home-kicker,
-html.theme-dark .home-subtitle,
-html.theme-dark .home-biblio,
 html.theme-dark .home-hint,
 html.theme-dark .home-group h3,
 html.theme-dark .section-note,
 html.theme-dark .stat-label,
 html.theme-dark .home-num { color: #93a9ba; }
-html.theme-dark .home-description { color: #cfdde7; }
+html.theme-dark .home-subtitle { color: #b9d2e4; }
+html.theme-dark .home-biblio { color: #9db3c4; }
+html.theme-dark .home-description { color: #d8e5ef; }
 html.theme-dark .stat-num { color: #9bc9ea; }
-html.theme-dark .home-box h2,
-html.theme-dark .infobox-title {
-  color: #d6e9f7;
-  border-color: #3a586c;
-  background: linear-gradient(to bottom, #2a4558 0%, #1d3444 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+html.theme-dark .home-side .home-box {
+  background: #1e2831;
+  border-color: #3d6178;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .35);
 }
-html.theme-dark .infobox-table th,
-html.theme-dark .infobox-table td { border-top-color: #2c414f; }
-html.theme-dark .infobox-table th { color: #9eb5c6; }
-html.theme-dark .infobox-source { border-top-color: #3a586c; background: #18242d; }
-html.theme-dark .page-tabs,
-html.theme-dark .search-toolbar { border-bottom-color: #36576d; }
-html.theme-dark .tab,
-html.theme-dark .search-tabs button {
-  color: #9ec8ed;
-  border-color: #3a5c72;
-  background: linear-gradient(to bottom, #294355 0%, #1d3444 100%);
+html.theme-dark .home-box h2 {
+  color: #e0effa;
+  border-bottom-color: #3d6178;
+  background: linear-gradient(to bottom, #2e5066 0%, #1f3b4e 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
 }
-html.theme-dark .tab.active,
-html.theme-dark .search-tabs button.active {
-  color: #eef6fc;
-  background: #172129;
-  border-bottom-color: #172129;
-}
-html.theme-dark .contents-list li,
-html.theme-dark .glossary-entry,
-html.theme-dark .bib-entry,
-html.theme-dark .quote-entry,
-html.theme-dark .occurrence-list li,
-html.theme-dark .search-result { border-bottom-color: #2c404e; }
-html.theme-dark .contents-num,
-html.theme-dark .bib-number,
-html.theme-dark .eqno,
-html.theme-dark .definition-source,
-html.theme-dark .result-meta,
-html.theme-dark .search-status,
-html.theme-dark .filter-row label { color: #8fa6b8; }
-html.theme-dark .wikitable th {
-  color: #d6e9f7;
-  background: linear-gradient(to bottom, #2b4557 0%, #203646 100%);
-}
-html.theme-dark .wikitable th,
-html.theme-dark .wikitable td { border-color: #405a6c; }
-html.theme-dark .wikitable tbody tr:nth-child(even) td { background: #1d2b35; }
-html.theme-dark .segmented { border-color: #45637a; }
-html.theme-dark .segmented button {
-  color: #cfe2f0;
-  border-right-color: #405a6c;
-  background: linear-gradient(to bottom, #2b4557 0%, #203646 100%);
-}
-html.theme-dark .segmented button.active {
-  color: #fff;
-  background: linear-gradient(to bottom, #4a8db2 0%, #236184 55%, #174b67 100%);
-}
-html.theme-dark .letter-nav a,
-html.theme-dark .category-cloud a,
-html.theme-dark .load-more {
-  color: #bfdcf5;
-  border-color: #405f75;
-  background: linear-gradient(to bottom, #2b4557 0%, #203646 100%);
-}
-html.theme-dark .badge { color: #cfe2f0; border-color: #4a6579; background: #243744; }
-html.theme-dark .badge-quran { background: #1b344a; border-color: #3e678e; }
-html.theme-dark .badge-hadith { background: #352f20; border-color: #72633c; }
-html.theme-dark .meta-table th,
-html.theme-dark .meta-table td { border-color: #3c5567; }
-html.theme-dark .meta-table th { color: #d6e9f7; background: #20323f; }
-html.theme-dark .imprint { color: #9db3c4; }
-html.theme-dark .basmala { color: #dceaf5; }
-html.theme-dark .cover-figure img { border-color: #49677c; }
+html.theme-dark .home-group h3 { border-bottom-color: #354b5b; }
+html.theme-dark .link-list .muted { color: #8fa6b8; }
+
+/* Режим тезисов и подсветка цели */
 html.theme-dark .thesis-permalink,
 html.theme-dark .para-permalink,
-html.theme-dark .block-permalink { color: #8fa6b8; }
-html.theme-dark body.theses-mode .thesis { border-left-color: #334c5e; }
-html.theme-dark body.theses-mode .thesis:hover { background: #1f303c; border-left-color: #4f728b; }
+html.theme-dark .block-permalink { color: #91a7b9; }
+html.theme-dark body.theses-mode .thesis { border-left-color: #3a5365; }
+html.theme-dark body.theses-mode .thesis:hover { background: #2d3d49; border-left-color: #5d829b; }
 html.theme-dark .thesis.is-target,
 html.theme-dark .quote-block.is-target,
 html.theme-dark .bib-entry.is-target,
 html.theme-dark .book-list li.is-target,
 html.theme-dark .equation.is-target,
-html.theme-dark .table-wrap.is-target { background: #3e3716; box-shadow: inset 3px 0 0 #a98a2b; }
+html.theme-dark .table-wrap.is-target { background: #4a3f16; box-shadow: inset 3px 0 0 #b28f2d; }
 
+/* Подвал */
 html.theme-dark .site-footer {
-  color: #91a6b7;
-  border-top-color: #294354;
-  background: linear-gradient(to bottom, #19252e 0%, #121b22 100%);
+  color: #9db2c3;
+  border-top-color: #2f4c60;
+  background: linear-gradient(to bottom, #1b262f 0%, #131b22 100%);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
 }
-html.theme-dark .footer-cite-label { color: #7f97aa; }
+html.theme-dark .footer-cite-label { color: #8198aa; }
 
 /* ------------------------------------------------------------------ */
 /* Печать                                                              */

@@ -147,6 +147,36 @@ def transform(path: Path) -> bool:
     # The book is not part of the AI export in this repository.
     text = re.sub(r'\s*<a href="[^"]*llms\.txt">[^<]*</a>\s*', "\n", text)
 
+    # Theme switch is a text link in the quick-links row, not an icon button.
+    text = re.sub(
+        r'\s*<button[^>]*id="theme-toggle"[^>]*>.*?</button>',
+        "",
+        text,
+        count=1,
+        flags=re.S,
+    )
+    theme_button = (
+        '\n      <button class="header-link theme-toggle" id="theme-toggle" type="button"'
+        ' aria-label="Включить тёмную тему" title="Включить тёмную тему">Тёмная тема</button>'
+    )
+    text = re.sub(
+        r'(<nav class="header-nav"[^>]*>.*?)(\s*</nav>)',
+        lambda m: m.group(1) + theme_button + m.group(2),
+        text,
+        count=1,
+        flags=re.S,
+    )
+
+    # Search page: tabs must sit on the border of the results panel.
+    if 'class="search-toolbar"' in text and 'class="search-panel"' not in text:
+        text = re.sub(
+            r'(<div class="search-toolbar">.*?</noscript>)',
+            lambda m: '<div class="search-panel">\n' + m.group(1) + '\n</div>',
+            text,
+            count=1,
+            flags=re.S,
+        )
+
     # Old-Vector-like order: tabs above the first heading.
     def move_tabs(match: re.Match[str]) -> str:
         block = match.group(0)

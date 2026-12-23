@@ -53,6 +53,7 @@
     if (themeButton) {
       themeButton.title = nextLabel;
       themeButton.setAttribute("aria-label", nextLabel);
+      themeButton.textContent = effective === "dark" ? "Светлая тема" : "Тёмная тема";
     }
   }
 
