@@ -167,6 +167,27 @@ def transform(path: Path) -> bool:
         flags=re.S,
     )
 
+    # Separators are standalone elements, not part of links/buttons.
+    def rebuild_header_nav(match: re.Match[str]) -> str:
+        inner = match.group(2)
+        items = re.findall(
+            r'<a\b[^>]*>.*?</a>|<button\b[^>]*>.*?</button>',
+            inner,
+            flags=re.S,
+        )
+        if not items:
+            return match.group(0)
+        separator = '<span class="nav-sep" aria-hidden="true">·</span>'
+        return match.group(1) + "\n      " + separator.join(items) + "\n    " + match.group(3)
+
+    text = re.sub(
+        r'(<nav class="header-nav"[^>]*>)(.*?)(</nav>)',
+        rebuild_header_nav,
+        text,
+        count=1,
+        flags=re.S,
+    )
+
     # Search page: tabs must sit on the border of the results panel.
     if 'class="search-toolbar"' in text and 'class="search-panel"' not in text:
         text = re.sub(

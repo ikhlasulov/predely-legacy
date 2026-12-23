@@ -189,25 +189,15 @@ mark { background: #fef6c7; color: #202122; padding: 0 .08em; }
 }
 .header-nav a { color: #1a5d82; margin-left: 0; }
 .header-nav a:hover { color: #0645ad; }
-.header-nav a + a,
-.header-nav .theme-toggle {
-  margin-left: 7px;
-  padding-left: 0;
-  border-left: 0;
-}
-.header-nav a + a:before,
-.header-nav .theme-toggle:before {
-  content: "·";
+.header-nav .nav-sep {
   display: inline-block;
-  margin-right: 7px;
+  margin: 0 7px;
   color: #7c98ad;
   font-weight: 700;
-  text-decoration: none;
 }
 .header-nav .theme-toggle {
-  margin-top: 0;
-  margin-right: 0;
-  margin-bottom: 0;
+  margin: 0;
+  padding: 0;
   color: #1a5d82;
   font: 11.5px/1.4 "Segoe UI", Tahoma, Arial, sans-serif;
   cursor: pointer;
@@ -1441,8 +1431,7 @@ html.theme-dark .logo-mark {
 }
 html.theme-dark .header-nav a,
 html.theme-dark .header-nav .theme-toggle { color: #d9dde0; }
-html.theme-dark .header-nav a + a:before,
-html.theme-dark .header-nav .theme-toggle:before { color: #7d858a; }
+html.theme-dark .header-nav .nav-sep { color: #7d858a; }
 html.theme-dark .header-nav a:hover,
 html.theme-dark .header-nav .theme-toggle:hover { color: #fff; }
 html.theme-dark .icon-button {
