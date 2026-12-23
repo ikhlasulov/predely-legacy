@@ -119,7 +119,15 @@
   }
 
   function keyName(event) {
-    if (event.key) return event.key;
+    if (event.key) {
+      // IE11/old Edge use legacy names ("Esc", "Up", "Down", ...).
+      if (event.key === "Esc") return "Escape";
+      if (event.key === "Up") return "ArrowUp";
+      if (event.key === "Down") return "ArrowDown";
+      if (event.key === "Left") return "ArrowLeft";
+      if (event.key === "Right") return "ArrowRight";
+      return event.key;
+    }
     var code = event.keyCode || event.which;
     if (code === 27) return "Escape";
     if (code === 38) return "ArrowUp";
