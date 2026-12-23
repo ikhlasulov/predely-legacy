@@ -1121,7 +1121,7 @@ body.sources-mode .toc-box a[href="#text"] { display: none; }
   max-width: 448px;
   margin: 18px auto 22px;
   color: #173f57;
-  clear: both;
+  clear: none;
 }
 .basmala svg { display: block; width: 100%; height: auto; }
 .warn-list { font-size: 12.5px; }
