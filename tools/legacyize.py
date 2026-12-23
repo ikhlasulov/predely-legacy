@@ -147,6 +147,20 @@ def transform(path: Path) -> bool:
     # The book is not part of the AI export in this repository.
     text = re.sub(r'\s*<a href="[^"]*llms\.txt">[^<]*</a>\s*', "\n", text)
 
+    # This is already the legacy site: drop links pointing back to itself
+    # and the "legacy version" section from the about page.
+    text = re.sub(
+        r'\s*<a href="https://ikhlasulov\.github\.io/predely-legacy/"[^>]*>[^<]*</a>\s*',
+        "\n",
+        text,
+    )
+    text = re.sub(
+        r'\s*<section class="article-section" id="legacy">.*?</section>\s*',
+        "\n",
+        text,
+        flags=re.S,
+    )
+
     # Theme switch is a text link in the quick-links row, not an icon button.
     text = re.sub(
         r'\s*<button[^>]*id="theme-toggle"[^>]*>.*?</button>',
