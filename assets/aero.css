@@ -107,7 +107,6 @@ mark { background: #fef6c7; color: #202122; padding: 0 .08em; }
 
 .site-header {
   position: relative;
-  border-top: 4px solid #2f759d;
   border-bottom: 1px solid #8fb0c8;
   background: #eaf2f8;
   background: linear-gradient(to bottom, #fbfdfe 0%, #edf4f9 44%, #d8e7f2 100%);
@@ -188,23 +187,32 @@ mark { background: #fef6c7; color: #202122; padding: 0 .08em; }
   font-size: 11.5px;
   white-space: nowrap;
 }
-.header-nav a { color: #1a5d82; margin-left: 12px; }
-.header-nav a:first-child { margin-left: 0; }
-.header-nav a + a {
-  margin-left: 0;
-  padding-left: 12px;
-  border-left: 1px solid #a9c4d8;
-}
+.header-nav a { color: #1a5d82; margin-left: 0; }
 .header-nav a:hover { color: #0645ad; }
+.header-nav a + a,
 .header-nav .theme-toggle {
-  margin-left: 0;
-  padding: 0 0 0 12px;
+  margin-left: 7px;
+  padding-left: 0;
+  border-left: 0;
+}
+.header-nav a + a:before,
+.header-nav .theme-toggle:before {
+  content: "·";
+  display: inline-block;
+  margin-right: 7px;
+  color: #7c98ad;
+  font-weight: 700;
+  text-decoration: none;
+}
+.header-nav .theme-toggle {
+  margin-top: 0;
+  margin-right: 0;
+  margin-bottom: 0;
   color: #1a5d82;
   font: 11.5px/1.4 "Segoe UI", Tahoma, Arial, sans-serif;
   cursor: pointer;
   vertical-align: baseline;
   border: 0;
-  border-left: 1px solid #a9c4d8;
   border-radius: 0;
   background: none;
   box-shadow: none;
@@ -214,6 +222,7 @@ mark { background: #fef6c7; color: #202122; padding: 0 .08em; }
   text-decoration: underline;
   background: none;
 }
+.header-nav .theme-toggle:focus { outline: none; }
 
 .header-inner .header-search {
   position: absolute;
@@ -552,6 +561,7 @@ mark { background: #fef6c7; color: #202122; padding: 0 .08em; }
   text-decoration: none;
   background: linear-gradient(to bottom, #ffffff 0%, #e8f3fb 100%);
 }
+.tab:focus { outline: none; }
 .tab.active {
   height: 27px;
   line-height: 25px;
@@ -1007,6 +1017,7 @@ body.sources-mode .toc-box a[href="#text"] { display: none; }
   background: linear-gradient(to bottom, #ffffff 0%, #e2edf5 100%);
 }
 .segmented button:last-child { border-right: 0; }
+.segmented button:focus { outline: none; }
 .segmented button:hover { background: linear-gradient(to bottom, #ffffff 0%, #d3e7f5 100%); }
 .segmented button.active {
   color: #fff;
@@ -1163,6 +1174,7 @@ body.sources-mode .toc-box a[href="#text"] { display: none; }
   background: linear-gradient(to bottom, #f9fcfe 0%, #dceaf6 100%);
 }
 .search-tabs button:hover { color: #0b4d84; background: linear-gradient(to bottom, #ffffff 0%, #e8f3fb 100%); }
+.search-tabs button:focus { outline: none; }
 .search-tabs button.active {
   height: 27px;
   line-height: 25px;
@@ -1382,147 +1394,147 @@ body.sources-mode .toc-box a[href="#text"] { display: none; }
 .footer-links a { display: inline-block; margin: 0 14px 3px 0; }
 
 /* ------------------------------------------------------------------ */
-/* Тёмная тема: самостоятельная Aero-палитра, а не затемнённый свет    */
+/* Тёмная тема: графитовая Aero-палитра без неоновой синевы            */
 /* ------------------------------------------------------------------ */
 
-html.theme-dark { background: #0f151b; }
+html.theme-dark { background: #101112; }
 html.theme-dark body {
-  color: #e3ebf2;
-  background: #11181e;
-  background: linear-gradient(to bottom, #18222b 0, #11181e 320px, #151d25 100%);
+  color: #dedfe0;
+  background: #141516;
+  background: linear-gradient(to bottom, #191b1d 0, #141516 320px, #161718 100%);
 }
-html.theme-dark a { color: #7fb8f0; }
-html.theme-dark a:hover { color: #b7d8fa; }
-html.theme-dark a:visited { color: #c0b0f0; }
+html.theme-dark a { color: #9fb9cd; }
+html.theme-dark a:hover { color: #c9dbe8; }
+html.theme-dark a:visited { color: #b9b2ca; }
 html.theme-dark h1,
 html.theme-dark h2,
 html.theme-dark h3,
-html.theme-dark h4 { color: #dcebf7; }
-html.theme-dark hr { border-top-color: #3a5365; border-bottom-color: #1c2832; }
-html.theme-dark ::selection { background: #2f5873; color: #f2f8fd; }
-html.theme-dark mark { background: #5a4a15; color: #f4f8fb; }
+html.theme-dark h4 { color: #e7e8e9; }
+html.theme-dark hr { border-top-color: #3a3e41; border-bottom-color: #1c1e20; }
+html.theme-dark ::selection { background: #3c4750; color: #f2f4f5; }
+html.theme-dark mark { background: #5a4c24; color: #f2f3f4; }
 html.theme-dark .muted,
-html.theme-dark .dir { color: #91a6b8; }
+html.theme-dark .dir { color: #989da1; }
 html.theme-dark input:-ms-input-placeholder,
 html.theme-dark input::-ms-input-placeholder,
-html.theme-dark input::placeholder { color: #7f96a8; }
+html.theme-dark input::placeholder { color: #858b90; }
 
-/* Шапка: тёмное синее стекло */
+/* Шапка: тёмное графитовое стекло */
 html.theme-dark .site-header {
-  border-top-color: #3b85ae;
-  border-bottom-color: #071823;
-  background: linear-gradient(to bottom, #2b5872 0%, #1a3e56 46%, #0e2a3c 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 3px 7px rgba(0, 0, 0, .5);
+  border-top: 0;
+  border-bottom-color: #070809;
+  background: linear-gradient(to bottom, #3b4146 0%, #272c30 46%, #171b1e 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 3px 7px rgba(0, 0, 0, .55);
 }
 html.theme-dark .site-header:before {
-  background: linear-gradient(to bottom, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0));
+  background: linear-gradient(to bottom, rgba(255, 255, 255, .10), rgba(255, 255, 255, 0));
 }
 html.theme-dark .site-logo,
-html.theme-dark .site-logo:visited { color: #f0f7fd; }
-html.theme-dark .logo-text { color: #f2f8fd; text-shadow: 0 1px 2px rgba(0, 0, 0, .55); }
-html.theme-dark .site-logo:after { color: #aacbe0; }
+html.theme-dark .site-logo:visited { color: #f1f2f3; }
+html.theme-dark .logo-text { color: #f4f5f6; text-shadow: 0 1px 2px rgba(0, 0, 0, .6); }
+html.theme-dark .site-logo:after { color: #b1b6ba; }
 html.theme-dark .logo-mark {
   color: #fff;
-  border-color: #08202f;
-  background: linear-gradient(to bottom, #6db3d4 0%, #327b9f 48%, #18506d 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .48), 0 1px 3px rgba(0, 0, 0, .55);
+  border-color: #0d1114;
+  background: linear-gradient(to bottom, #7d8b94 0%, #4b5962 48%, #2c363e 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), 0 1px 3px rgba(0, 0, 0, .55);
 }
 html.theme-dark .header-nav a,
-html.theme-dark .header-nav .theme-toggle { color: #d8e9f6; }
-html.theme-dark .header-nav a + a,
-html.theme-dark .header-nav .theme-toggle { border-left-color: #4f7389; }
+html.theme-dark .header-nav .theme-toggle { color: #d9dde0; }
+html.theme-dark .header-nav a + a:before,
+html.theme-dark .header-nav .theme-toggle:before { color: #7d858a; }
 html.theme-dark .header-nav a:hover,
 html.theme-dark .header-nav .theme-toggle:hover { color: #fff; }
 html.theme-dark .icon-button {
-  color: #d6e8f5;
-  border-color: #466b83;
-  background: linear-gradient(to bottom, #335468 0%, #1d3748 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15);
+  color: #dcdfe1;
+  border-color: #50565b;
+  background: linear-gradient(to bottom, #41484d 0%, #292e32 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
 }
 html.theme-dark .search-form input[type="search"],
 html.theme-dark .txt,
 html.theme-dark select,
 html.theme-dark textarea,
 html.theme-dark .filter-row input[type="search"] {
-  color: #eaf2f8;
-  border-color: #48677d;
-  background: #0f171e;
-  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, .55);
+  color: #e6e8e9;
+  border-color: #50575c;
+  background: #0f1112;
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, .6);
 }
 html.theme-dark .search-form input[type="search"]:focus,
 html.theme-dark .txt:focus,
 html.theme-dark select:focus,
 html.theme-dark textarea:focus,
 html.theme-dark .filter-row input[type="search"]:focus {
-  border-color: #6ca7cd;
-  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, .55), 0 0 0 1px #3b6d8c;
+  border-color: #89969f;
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, .6), 0 0 0 1px #505b63;
 }
 html.theme-dark .search-submit {
-  border-color: #17455f;
+  border-color: #2f3a41;
   border-left: 0;
-  background: linear-gradient(to bottom, #559ec5 0%, #2d769d 52%, #1c5879 100%);
-  text-shadow: 0 1px 0 #0c2e43;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28);
+  background: linear-gradient(to bottom, #6b7e8a 0%, #465660 52%, #303e47 100%);
+  text-shadow: 0 1px 0 #1a2328;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .24);
 }
 html.theme-dark .search-submit:hover {
-  border-color: #4d8eb4;
-  background: linear-gradient(to bottom, #6cb3d7 0%, #3a86ae 52%, #27688c 100%);
+  border-color: #7d8c96;
+  background: linear-gradient(to bottom, #8394a0 0%, #566974 52%, #3d4d57 100%);
 }
 html.theme-dark .search-suggest {
-  background: #18232c;
-  border-color: #48677d;
+  background: #1d2022;
+  border-color: #50575c;
   border-top: 0;
-  box-shadow: 0 5px 14px rgba(0, 0, 0, .6);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, .65);
 }
-html.theme-dark .suggest-item { color: #c6e0f4; border-bottom-color: #293b48; }
+html.theme-dark .suggest-item { color: #d6dde2; border-bottom-color: #2e3235; }
 html.theme-dark .suggest-item:hover,
-html.theme-dark .suggest-item.active { color: #fff; background: #263e4f; text-decoration: none; }
+html.theme-dark .suggest-item.active { color: #fff; background: #2d3236; text-decoration: none; }
 html.theme-dark .suggest-type,
-html.theme-dark .suggest-empty { color: #8fa6b8; }
+html.theme-dark .suggest-empty { color: #949a9f; }
 
 /* Боковая колонка */
 html.theme-dark .sidebar {
-  background: #1a232b;
-  border-color: #3a5467;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 1px 3px rgba(0, 0, 0, .4);
+  background: #1b1d1f;
+  border-color: #3d4246;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 1px 3px rgba(0, 0, 0, .45);
 }
 html.theme-dark .nav-heading,
-html.theme-dark .toc-heading { color: #9ab0c1; border-bottom-color: #3a4f5e; }
+html.theme-dark .toc-heading { color: #a2a7ab; border-bottom-color: #3b3f43; }
 html.theme-dark .nav-list a,
-html.theme-dark .toc-list a { color: #82b9ee; }
+html.theme-dark .toc-list a { color: #9fb9cd; }
 html.theme-dark .nav-list a:hover,
 html.theme-dark .toc-list a:hover {
-  color: #d9ecfb;
-  background: #243845;
-  border-color: #3c5a70;
+  color: #eef1f3;
+  background: #282c30;
+  border-color: #42484d;
 }
 html.theme-dark .nav-list a.active {
-  color: #f1f8fd;
-  background: linear-gradient(to bottom, #33556a 0%, #233f52 100%);
-  border-color: #4a718a;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14);
+  color: #f2f3f4;
+  background: linear-gradient(to bottom, #3a3f44 0%, #2a2f33 100%);
+  border-color: #4e555b;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
 }
 html.theme-dark .nav-random,
-html.theme-dark .toc-box { border-top-color: #3a4f5e; }
+html.theme-dark .toc-box { border-top-color: #3b3f43; }
 
 /* Основная панель и статья */
 html.theme-dark .content {
-  background: #202830;
-  border-color: #3b6480;
-  box-shadow: 0 2px 7px rgba(0, 0, 0, .45);
+  background: #202224;
+  border-color: #44494d;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, .5);
 }
 html.theme-dark .breadcrumb,
 html.theme-dark .page-subtitle,
-html.theme-dark .article-subtitle { color: #91a6b8; }
+html.theme-dark .article-subtitle { color: #9a9fa3; }
 html.theme-dark .page-header,
 html.theme-dark .article-section h2,
 html.theme-dark .contents-group h2,
 html.theme-dark .letter-heading,
 html.theme-dark .category-section h2,
-html.theme-dark .section-heading { border-bottom-color: #3b6480; }
+html.theme-dark .section-heading { border-bottom-color: #454b50; }
 html.theme-dark .page-header h1,
-html.theme-dark .article-header h1 { color: #eef6fc; text-shadow: none; }
-html.theme-dark .article-section h3 { color: #bad6ea; }
+html.theme-dark .article-header h1 { color: #f0f1f2; text-shadow: none; }
+html.theme-dark .article-section h3 { color: #d0d5d9; }
 html.theme-dark .prose,
 html.theme-dark .book-list,
 html.theme-dark .contents-list a,
@@ -1533,187 +1545,185 @@ html.theme-dark .bib-entry,
 html.theme-dark .quote-entry blockquote,
 html.theme-dark .result-title,
 html.theme-dark .result-snippet,
-html.theme-dark .definition { color: #e3ebf2; }
-html.theme-dark .quote-block blockquote { color: #e3ebf2; }
+html.theme-dark .definition { color: #dedfe0; }
+html.theme-dark .quote-block blockquote { color: #dedfe0; }
 
 html.theme-dark .article {
-  background: #27313b;
-  border-color: #3c6a86;
+  background: #26292c;
+  border-color: #4b5257;
 }
 html.theme-dark .quote-block,
 html.theme-dark .theorem-box {
-  background: #202a33;
-  border-color: #3b5d74;
+  background: #212427;
+  border-color: #3f4448;
 }
-html.theme-dark .quote-block { border-left-color: #4c94c2; }
-html.theme-dark .theorem-box { border-left-color: #4c94c2; }
+html.theme-dark .quote-block { border-left-color: #6f818c; }
+html.theme-dark .theorem-box { border-left-color: #6f818c; }
 html.theme-dark .infobox {
-  background: #1e2831;
-  border-color: #48657b;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+  background: #1e2124;
+  border-color: #484e53;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .4);
 }
 html.theme-dark .infobox-title {
-  color: #e0effa;
-  border-bottom-color: #48657b;
-  background: linear-gradient(to bottom, #2e5066 0%, #1f3b4e 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
+  color: #e6e8e9;
+  border-bottom-color: #484e53;
+  background: linear-gradient(to bottom, #363e44 0%, #272e33 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09);
 }
 html.theme-dark .infobox-table th,
-html.theme-dark .infobox-table td { border-top-color: #314452; }
-html.theme-dark .infobox-table th { color: #a7bccd; }
-html.theme-dark .infobox-source { border-top-color: #48657b; background: #1b252e; }
+html.theme-dark .infobox-table td { border-top-color: #33383c; }
+html.theme-dark .infobox-table th { color: #a9aeb2; }
+html.theme-dark .infobox-source { border-top-color: #484e53; background: #1b1e20; }
 
 /* Вкладки прикреплены к панелям */
 html.theme-dark .tab,
 html.theme-dark .search-tabs button {
-  color: #b9d8f1;
-  border-color: #3f637b;
-  background: linear-gradient(to bottom, #31546a 0%, #223d50 100%);
+  color: #c5d2db;
+  border-color: #484f55;
+  background: linear-gradient(to bottom, #363c41 0%, #262b2f 100%);
 }
 html.theme-dark .tab:hover,
 html.theme-dark .search-tabs button:hover {
   color: #fff;
-  background: linear-gradient(to bottom, #3c637c 0%, #29485d 100%);
+  background: linear-gradient(to bottom, #41484d 0%, #2e3438 100%);
 }
 html.theme-dark .tab.active,
 html.theme-dark .search-tabs button.active {
-  color: #f2f9fe;
-  background: #27313b;
-  border-color: #3c6a86;
-  border-bottom-color: #27313b;
+  color: #f3f4f5;
+  background: #26292c;
+  border-color: #4b5257;
+  border-bottom-color: #26292c;
 }
 html.theme-dark .search-panel {
-  background: #27313b;
-  border-color: #3c6a86;
+  background: #26292c;
+  border-color: #4b5257;
 }
-html.theme-dark .search-toolbar { border-bottom-color: #3b5a70; }
-html.theme-dark .search-tabs button.active { border-bottom-color: #27313b; }
+html.theme-dark .search-toolbar { border-bottom-color: #3d4246; }
+html.theme-dark .search-tabs button.active { border-bottom-color: #26292c; }
 html.theme-dark .search-status,
 html.theme-dark .result-meta,
 html.theme-dark .search-empty,
-html.theme-dark .sort-label { color: #9db2c3; }
-html.theme-dark .search-result { border-bottom-color: #384d5d; }
-html.theme-dark .search-panel .load-more { color: #d6e9f7; }
+html.theme-dark .sort-label { color: #a3a8ac; }
+html.theme-dark .search-result { border-bottom-color: #3a3f43; }
+html.theme-dark .search-panel .load-more { color: #dde1e3; }
 
-html.theme-dark .wikitable {
-  background: #1c2630;
-}
+html.theme-dark .wikitable { background: #1e2124; }
 html.theme-dark .wikitable th {
-  color: #e0effa;
-  background: linear-gradient(to bottom, #344e60 0%, #263d4d 100%);
+  color: #e6e8e9;
+  background: linear-gradient(to bottom, #383f44 0%, #2a3035 100%);
 }
 html.theme-dark .wikitable th,
-html.theme-dark .wikitable td { border-color: #486073; }
-html.theme-dark .wikitable tbody tr:nth-child(even) td { background: #212c36; }
+html.theme-dark .wikitable td { border-color: #4b5156; }
+html.theme-dark .wikitable tbody tr:nth-child(even) td { background: #24282b; }
 
 html.theme-dark .contents-list li,
 html.theme-dark .glossary-entry,
 html.theme-dark .bib-entry,
 html.theme-dark .quote-entry,
-html.theme-dark .occurrence-list li { border-bottom-color: #384d5d; }
+html.theme-dark .occurrence-list li { border-bottom-color: #3a3f43; }
 html.theme-dark .contents-num,
 html.theme-dark .bib-number,
 html.theme-dark .eqno,
 html.theme-dark .definition-source,
-html.theme-dark .filter-row label { color: #91a7b9; }
+html.theme-dark .filter-row label { color: #9a9fa3; }
 html.theme-dark .contents-meta,
 html.theme-dark .article-note,
 html.theme-dark .occurrence-note,
 html.theme-dark .bib-backlinks,
 html.theme-dark .quote-entry-head,
 html.theme-dark .toc-subhead,
-html.theme-dark .toc-num { color: #9db2c3; }
-html.theme-dark .prev-next { border-top-color: #3b6480; }
-html.theme-dark .prev-next .small { color: #91a7b9; }
+html.theme-dark .toc-num { color: #a3a8ac; }
+html.theme-dark .prev-next { border-top-color: #454b50; }
+html.theme-dark .prev-next .small { color: #9a9fa3; }
 
 /* Кнопки, фильтры, бейджи */
-html.theme-dark .segmented { border-color: #48657b; }
+html.theme-dark .segmented { border-color: #484e53; }
 html.theme-dark .segmented button {
-  color: #d3e5f3;
-  border-right-color: #3d586c;
-  background: linear-gradient(to bottom, #2c495c 0%, #1f3849 100%);
+  color: #d0d8de;
+  border-right-color: #3e4449;
+  background: linear-gradient(to bottom, #333a3f 0%, #252a2e 100%);
 }
-html.theme-dark .segmented button:hover { background: linear-gradient(to bottom, #36586f 0%, #264458 100%); }
+html.theme-dark .segmented button:hover { background: linear-gradient(to bottom, #3d454b 0%, #2c3237 100%); }
 html.theme-dark .segmented button.active {
   color: #fff;
-  background: linear-gradient(to bottom, #559ec5 0%, #2d769d 55%, #1c5879 100%);
-  text-shadow: 0 1px 0 #0c2e43;
+  background: linear-gradient(to bottom, #667985 0%, #45555f 55%, #303e47 100%);
+  text-shadow: 0 1px 0 #1a2328;
 }
 html.theme-dark .letter-nav a,
 html.theme-dark .category-cloud a,
 html.theme-dark .load-more {
-  color: #c6e1f6;
-  border-color: #436279;
-  background: linear-gradient(to bottom, #2c495c 0%, #1f3849 100%);
+  color: #d3dbe0;
+  border-color: #464c51;
+  background: linear-gradient(to bottom, #333a3f 0%, #252a2e 100%);
 }
 html.theme-dark .letter-nav a:hover,
 html.theme-dark .category-cloud a:hover,
 html.theme-dark .load-more:hover {
   color: #fff;
-  border-color: #5f8eab;
-  background: linear-gradient(to bottom, #36586f 0%, #264458 100%);
+  border-color: #68737b;
+  background: linear-gradient(to bottom, #3d454b 0%, #2c3237 100%);
 }
-html.theme-dark .badge { color: #d2e5f3; border-color: #4d687c; background: #263a48; }
-html.theme-dark .badge-quran { background: #1e3c54; border-color: #4476a5; }
-html.theme-dark .badge-hadith { background: #3d3421; border-color: #806d40; }
+html.theme-dark .badge { color: #d2dae0; border-color: #50575c; background: #2b3034; }
+html.theme-dark .badge-quran { background: #24323d; border-color: #4b6271; }
+html.theme-dark .badge-hadith { background: #393426; border-color: #756a4a; }
 html.theme-dark .meta-table th,
-html.theme-dark .meta-table td { border-color: #42596b; }
-html.theme-dark .meta-table th { color: #e0effa; background: #273b4b; }
-html.theme-dark .imprint { color: #a3b8c9; }
-html.theme-dark .basmala { color: #dceaf5; }
-html.theme-dark .cover-figure img { border-color: #52728a; box-shadow: 0 2px 7px rgba(0, 0, 0, .55); }
+html.theme-dark .meta-table td { border-color: #43494d; }
+html.theme-dark .meta-table th { color: #e6e9eb; background: #2b3237; }
+html.theme-dark .imprint { color: #a7acb0; }
+html.theme-dark .basmala { color: #dfe3e6; }
+html.theme-dark .cover-figure img { border-color: #566067; box-shadow: 0 2px 7px rgba(0, 0, 0, .6); }
 
 /* Главная */
 html.theme-dark .home-head {
-  background: linear-gradient(to bottom, #263f50 0%, #1f303d 100%);
-  border-color: #3d6682;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+  background: linear-gradient(to bottom, #2c3135 0%, #222629 100%);
+  border-color: #494f54;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07);
 }
 html.theme-dark .home-kicker,
 html.theme-dark .home-hint,
 html.theme-dark .home-group h3,
 html.theme-dark .section-note,
 html.theme-dark .stat-label,
-html.theme-dark .home-num { color: #93a9ba; }
-html.theme-dark .home-subtitle { color: #b9d2e4; }
-html.theme-dark .home-biblio { color: #9db3c4; }
-html.theme-dark .home-description { color: #d8e5ef; }
-html.theme-dark .stat-num { color: #9bc9ea; }
+html.theme-dark .home-num { color: #9a9fa3; }
+html.theme-dark .home-subtitle { color: #bdc3c7; }
+html.theme-dark .home-biblio { color: #a3a8ac; }
+html.theme-dark .home-description { color: #dfe1e2; }
+html.theme-dark .stat-num { color: #c6d2da; }
 html.theme-dark .home-side .home-box {
-  background: #1e2831;
-  border-color: #3d6178;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+  background: #1e2124;
+  border-color: #464c51;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .4);
 }
 html.theme-dark .home-box h2 {
-  color: #e0effa;
-  border-bottom-color: #3d6178;
-  background: linear-gradient(to bottom, #2e5066 0%, #1f3b4e 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
+  color: #e6e9eb;
+  border-bottom-color: #464c51;
+  background: linear-gradient(to bottom, #363d43 0%, #272e33 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09);
 }
-html.theme-dark .home-group h3 { border-bottom-color: #354b5b; }
-html.theme-dark .link-list .muted { color: #8fa6b8; }
+html.theme-dark .home-group h3 { border-bottom-color: #3a3f43; }
+html.theme-dark .link-list .muted { color: #989da1; }
 
 /* Режим тезисов и подсветка цели */
 html.theme-dark .thesis-permalink,
 html.theme-dark .para-permalink,
-html.theme-dark .block-permalink { color: #91a7b9; }
-html.theme-dark body.theses-mode .thesis { border-left-color: #3a5365; }
-html.theme-dark body.theses-mode .thesis:hover { background: #2d3d49; border-left-color: #5d829b; }
+html.theme-dark .block-permalink { color: #9a9fa3; }
+html.theme-dark body.theses-mode .thesis { border-left-color: #42484d; }
+html.theme-dark body.theses-mode .thesis:hover { background: #2d3337; border-left-color: #6b7b86; }
 html.theme-dark .thesis.is-target,
 html.theme-dark .quote-block.is-target,
 html.theme-dark .bib-entry.is-target,
 html.theme-dark .book-list li.is-target,
 html.theme-dark .equation.is-target,
-html.theme-dark .table-wrap.is-target { background: #4a3f16; box-shadow: inset 3px 0 0 #b28f2d; }
+html.theme-dark .table-wrap.is-target { background: #493f20; box-shadow: inset 3px 0 0 #b09343; }
 
 /* Подвал */
 html.theme-dark .site-footer {
-  color: #9db2c3;
-  border-top-color: #2f4c60;
-  background: linear-gradient(to bottom, #1b262f 0%, #131b22 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+  color: #a3a8ac;
+  border-top-color: #353a3e;
+  background: linear-gradient(to bottom, #1c1f21 0%, #131516 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
 }
-html.theme-dark .footer-cite-label { color: #8198aa; }
+html.theme-dark .footer-cite-label { color: #858b90; }
 
 /* ------------------------------------------------------------------ */
 /* Печать                                                              */
