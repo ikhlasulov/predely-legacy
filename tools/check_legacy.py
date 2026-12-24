@@ -178,8 +178,8 @@ def check_pages() -> None:
             if not target.exists():
                 fail(f"{rel}: broken local reference: {value}")
 
-    if formula_pages != 19:
-        fail(f"expected formulas on 19 pages, found {formula_pages}")
+    if formula_pages != 20:
+        fail(f"expected formulas on 20 pages, found {formula_pages}")
     if katex_pages != formula_pages:
         fail(f"KaTeX loaded on {katex_pages} pages, formulas on {formula_pages}")
 
@@ -216,7 +216,7 @@ def main() -> int:
         for error in errors:
             print(" -", error)
         return 1
-    print("OK: IE11 static checks passed (128 pages, 254 formulas on 19 pages)")
+    print("OK: IE11 static checks passed (128 pages, 259 formulas on 20 pages)")
     return 0
 
 
