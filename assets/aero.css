@@ -706,7 +706,10 @@ body.sources-mode .toc-para,
 body.sources-mode .toc-subhead,
 body.sources-mode .toc-box a[href="#text"] { display: none; }
 
-/* Теоремы и цитаты — в духе старых вики-шаблонов */
+/* Теоремы и цитаты — в духе старых вики-шаблонов.
+   В основной версии у этих блоков display: flow-root; в IE11 его нет,
+   поэтому BFC создаётся через overflow: hidden. clear: both не подходит:
+   он опускает блок под всю плавающую инфокарточку и оставляет пустоту. */
 .theorem-box {
   margin: 16px 0;
   padding: 12px 14px 9px;
@@ -714,7 +717,7 @@ body.sources-mode .toc-box a[href="#text"] { display: none; }
   border: 1px solid #a9c6dc;
   border-left: 4px solid #3d80a8;
   border-radius: 2px;
-  clear: both;
+  overflow: hidden;
 }
 .theorem-box .prose { margin-bottom: 7px; }
 .theorem-box .equation { margin: 8px 0; }
@@ -729,7 +732,7 @@ body.sources-mode .toc-box a[href="#text"] { display: none; }
   margin: 12px 0;
   padding-left: 14px;
   border-left: 2px solid #c8d8e5;
-  clear: both;
+  overflow: hidden;
 }
 .proof-start > .proof-start {
   margin: 0;
@@ -744,7 +747,7 @@ body.sources-mode .toc-box a[href="#text"] { display: none; }
   border: 1px solid #d5e2ec;
   border-left: 4px solid #a7d7f9;
   border-radius: 2px;
-  clear: both;
+  overflow: hidden;
 }
 .quote-block blockquote {
   margin: 0;
@@ -753,14 +756,16 @@ body.sources-mode .toc-box a[href="#text"] { display: none; }
 }
 
 .book-list {
-  margin: 9px 0 13px 28px;
-  padding: 0;
+  /* Внешний отступ списка разнесён на margin и padding: при overflow: hidden
+     маркеры вне content-бокса обрезались бы. Суммарный отступ прежний — 28px. */
+  margin: 9px 0 13px 8px;
+  padding: 0 0 0 20px;
   font: 15.5px/1.65 Georgia, "Times New Roman", serif;
-  clear: both;
+  overflow: hidden;
 }
 .book-list li { margin: 5px 0; }
 .list-objections,
-.list-systems { margin-left: 0; list-style: none; counter-reset: item; }
+.list-systems { margin-left: 0; padding-left: 0; list-style: none; counter-reset: item; }
 .list-objections > li,
 .list-systems > li {
   position: relative;
@@ -786,7 +791,6 @@ body.sources-mode .toc-box a[href="#text"] { display: none; }
 .table-wrap {
   margin: 15px 0;
   overflow-x: auto;
-  clear: both;
 }
 .wikitable {
   width: 100%;
@@ -814,7 +818,7 @@ body.sources-mode .toc-box a[href="#text"] { display: none; }
   position: relative;
   margin: 13px 0;
   padding-right: 58px;
-  clear: both;
+  overflow: hidden;
 }
 .equation-math {
   width: 100%;
