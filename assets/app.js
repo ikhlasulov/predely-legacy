@@ -332,6 +332,7 @@
         moveSuggestion(-1);
       } else if (key === "Escape") {
         removeClass(suggestBox, "open");
+        suggestIndex = -1;
       } else if (key === "Enter" && suggestIndex >= 0 && suggestItems[suggestIndex]) {
         event.preventDefault();
         window.location.href = ROOT + suggestItems[suggestIndex].url;
