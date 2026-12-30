@@ -291,7 +291,11 @@
 
   function moveSuggestion(delta) {
     if (!suggestItems.length) return;
-    suggestIndex = (suggestIndex + delta + suggestItems.length) % suggestItems.length;
+    if (suggestIndex < 0) {
+      suggestIndex = delta > 0 ? 0 : suggestItems.length - 1;
+    } else {
+      suggestIndex = (suggestIndex + delta + suggestItems.length) % suggestItems.length;
+    }
     var links = suggestBox.querySelectorAll(".suggest-item");
     var active = null;
     links.forEach(function (el, i) {
